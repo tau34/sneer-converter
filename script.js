@@ -63,3 +63,107 @@ function decode() {
 
   document.getElementById("inputText").value = output;
 }
+
+async function copyOutput() {
+  const output = document.getElementById("outputText");
+  const button = document.getElementById("copyButton");
+  const status = document.getElementById("copyStatus");
+  const label = button.querySelector(".copy-label");
+
+  if (!output.value) {
+    status.textContent = "コピーする結果がありません。";
+    status.dataset.state = "error";
+    return;
+  }
+
+  let copied = false;
+  if (navigator.clipboard) {
+    try {
+      await navigator.clipboard.writeText(output.value);
+      copied = true;
+    } catch {
+      copied = false;
+    }
+  }
+
+  if (!copied) {
+    try {
+      copied = copyWithFallback(output.value);
+    } catch {
+      copied = false;
+    }
+  }
+
+  if (!copied) {
+    status.textContent = "コピーできませんでした。ブラウザーの権限を確認してください。";
+    status.dataset.state = "error";
+    return;
+  }
+
+  status.textContent = "テキストをコピーしました。";
+  status.dataset.state = "success";
+  label.textContent = "コピー済み";
+  window.setTimeout(() => {
+    label.textContent = "コピー";
+  }, 1600);
+}
+
+async function copyInput() {
+  const input = document.getElementById("inputText");
+  const button = document.getElementById("copyButton");
+  const status = document.getElementById("copyStatus");
+  const label = button.querySelector(".copy-label");
+
+  if (!input.value) {
+    status.textContent = "コピーするテキストがありません。";
+    status.dataset.state = "error";
+    return;
+  }
+
+  let copied = false;
+  if (navigator.clipboard) {
+    try {
+      await navigator.clipboard.writeText(input.value);
+      copied = true;
+    } catch {
+      copied = false;
+    }
+  }
+
+  if (!copied) {
+    try {
+      copied = copyWithFallback(input.value);
+    } catch {
+      copied = false;
+    }
+  }
+
+  if (!copied) {
+    status.textContent = "コピーできませんでした。ブラウザーの権限を確認してください。";
+    status.dataset.state = "error";
+    return;
+  }
+
+  status.textContent = "テキストをコピーしました。";
+  status.dataset.state = "success";
+  label.textContent = "コピー済み";
+  window.setTimeout(() => {
+    label.textContent = "コピー";
+  }, 1600);
+}
+
+function copyWithFallback(text) {
+  const temporaryInput = document.createElement("textarea");
+  temporaryInput.value = text;
+  temporaryInput.setAttribute("readonly", "");
+  temporaryInput.style.position = "fixed";
+  temporaryInput.style.opacity = "0";
+  document.body.appendChild(temporaryInput);
+  temporaryInput.select();
+
+  try {
+    return document.execCommand("copy");
+  } finally {
+    temporaryInput.remove();
+  }
+}

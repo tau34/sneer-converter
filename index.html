@@ -1,54 +1,88 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="theme-color" content="#f3f5f2" />
-        <title>冷笑変換ツール</title>
-        <link rel="stylesheet" href="style.css" />
-    </head>
-    <body>
-        <main class="app">
-            <header class="app-header">
-                <p class="eyebrow">TEXT CONVERTER</p>
-                <h1>冷笑変換ツール</h1>
-                <p class="description">
-                    テキストを「う」「お」「w」の文字列に変換します。
-                </p>
-            </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f5f2" />
+    <title>冷笑変換ツール</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <p class="eyebrow">TEXT CONVERTER</p>
+        <h1>冷笑変換ツール</h1>
+        <p class="description">
+          テキストを「う」「お」「w」の文字列に変換します。
+        </p>
+      </header>
 
-            <section class="converter" aria-label="テキスト変換">
-                <div class="field">
-                    <label for="inputText">元の文章</label>
-                    <textarea
-                        id="inputText"
-                        placeholder="ここに文章を入力してください"
-                        spellcheck="false"
-                    ></textarea>
-                </div>
+      <section class="converter" aria-label="テキスト変換">
+        <div class="field">
+          <div class="heading">
+            <label for="inputText">元の文章</label>
+            <button
+              type="button"
+              id="copyButton"
+              class="button button-copy"
+              onclick="copyInput()"
+              aria-describedby="copyStatus"
+            >
+              <span class="copy-icon" aria-hidden="true">▢</span>
+              <span class="copy-label">コピー</span>
+            </button>
+          </div>
+          <textarea
+            id="inputText"
+            placeholder="ここに文章を入力してください"
+            spellcheck="false"
+          ></textarea>
+        </div>
 
-                <div class="buttons" aria-label="変換操作">
-                    <button type="button" class="button button-primary" onclick="encode()">
-                        エンコード
-                        <span aria-hidden="true">↓</span>
-                    </button>
-                    <button type="button" class="button button-secondary" onclick="decode()">
-                        デコード
-                        <span aria-hidden="true">↑</span>
-                    </button>
-                </div>
+        <div class="buttons" aria-label="変換操作">
+          <button
+            type="button"
+            class="button button-primary"
+            onclick="encode()"
+          >
+            エンコード
+            <span aria-hidden="true">↓</span>
+          </button>
+          <button
+            type="button"
+            class="button button-secondary"
+            onclick="decode()"
+          >
+            デコード
+            <span aria-hidden="true">↑</span>
+          </button>
+        </div>
 
-                <div class="field">
-                    <label for="outputText">変換された文章</label>
-                    <textarea
-                        id="outputText"
-                        placeholder="変換結果がここに表示されます"
-                        spellcheck="false"
-                    ></textarea>
-                </div>
-            </section>
-        </main>
+        <div class="field">
+          <div class="heading">
+            <label for="outputText">変換された文章</label>
+            <button
+              type="button"
+              id="copyButton"
+              class="button button-copy"
+              onclick="copyOutput()"
+              aria-describedby="copyStatus"
+            >
+              <span class="copy-icon" aria-hidden="true">▢</span>
+              <span class="copy-label">コピー</span>
+            </button>
+          </div>
+          <textarea
+            id="outputText"
+            placeholder="変換結果がここに表示されます"
+            spellcheck="false"
+          ></textarea>
+          <p id="copyStatus" class="copy-status" aria-live="polite"></p>
+        </div>
 
-        <script src="script.js"></script>
-    </body>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
 </html>
