@@ -1,0 +1,213 @@
+:root {
+  color-scheme: light;
+  --background: #f3f5f2;
+  --surface: #fcfdfb;
+  --text: #26312c;
+  --muted: #738078;
+  --line: #dde3de;
+  --accent: #657c70;
+  --accent-dark: #52675d;
+  --shadow: 0 18px 50px rgba(49, 62, 54, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 48px 20px;
+  display: grid;
+  place-items: center;
+  font-family:
+    "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.95), transparent 36%),
+    var(--background);
+}
+
+.app {
+  width: min(760px, 100%);
+  padding: 44px;
+  border: 1px solid rgba(221, 227, 222, 0.8);
+  border-radius: 24px;
+  background: rgba(252, 253, 251, 0.92);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+.app-header {
+  margin-bottom: 32px;
+  text-align: left;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.description {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.converter {
+  display: grid;
+  gap: 18px;
+}
+
+.field {
+  display: grid;
+  gap: 9px;
+}
+
+label {
+  color: #4f5c55;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 16px 18px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+  background: #ffffff;
+  color: var(--text);
+  font: 400 1rem/1.7
+    "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Segoe UI", sans-serif;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+textarea::placeholder {
+  color: #a1aaa4;
+}
+
+textarea:focus {
+  border-color: #9aaca1;
+  box-shadow: 0 0 0 4px rgba(101, 124, 112, 0.11);
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 2px 0;
+}
+
+.button {
+  min-width: 132px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font: 700 0.88rem/1
+    "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Segoe UI", sans-serif;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.button span {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.button-primary {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(101, 124, 112, 0.18);
+}
+
+.button-secondary {
+  border: 1px solid var(--line);
+  background: #f7f9f7;
+  color: #59665f;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button-primary:hover {
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+  box-shadow: 0 10px 24px rgba(101, 124, 112, 0.22);
+}
+
+.button-secondary:hover {
+  border-color: #c7d0c9;
+  background: #f1f4f1;
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button:focus-visible {
+  outline: 3px solid rgba(101, 124, 112, 0.24);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  .app {
+    padding: 28px 20px;
+    border-radius: 18px;
+  }
+
+  .app-header {
+    margin-bottom: 24px;
+  }
+
+  textarea {
+    min-height: 132px;
+  }
+
+  .buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .button {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  textarea {
+    transition: none;
+  }
+}
